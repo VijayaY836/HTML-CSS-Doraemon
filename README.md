@@ -3,7 +3,7 @@
 A little robot cat made of **pure HTML & CSS**.
 No images. No SVG. No cheating. Just divs in a trench coat pretending to be a cartoon. 💙
 
-![Doraemon made of HTML and CSS](doraemon-preview.png)
+![Doraemon made of HTML and CSS](Doraemon.png)
 
 ## 🐱 What's going on here
 
