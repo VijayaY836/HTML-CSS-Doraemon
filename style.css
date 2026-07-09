@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Doraemon — pure HTML & CSS
+   Everything below is drawn with <div>/<span> elements, border-radius,
+   gradients, box-shadow, transform and absolute positioning only.
+   No <img>, no SVG, no background-image URLs.
+   ========================================================================== */
+
+:root{
+  --blue:        #00a3e0;   /* main body blue            */
+  --blue-light:  #5cc9f2;   /* highlight                 */
+  --blue-dark:   #0079b0;   /* shaded edge               */
+  --ink:         #1c1c1c;   /* outline "black"           */
+  --white:       #ffffff;
+  --cream:       #fbfbf6;
+  --red:         #e23b30;   /* nose / collar             */
+  --red-dark:    #b8261d;
+  --gold:        #ffd23c;
+  --gold-dark:   #e6a30b;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 50% 18%, #eaf7ff 0%, #d9effb 45%, #bfe3f6 100%);
+  overflow:hidden;
+}
+
+.stage{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:26px;
+}
+
+/* the fixed drawing box everything is positioned inside */
+.doraemon{
+  position:relative;
+  width:380px;
+  height:560px;
+  animation:float 4.5s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{ transform:translateY(0); }
+  50%    { transform:translateY(-8px); }
+}
+
+/* ---------- ground shadow ---------- */
+.shadow{
+  position:absolute;
+  left:50%;
+  bottom:-6px;
+  width:250px;
+  height:34px;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at center, rgba(20,40,60,.28), rgba(20,40,60,0) 70%);
+  z-index:0;
+}
+
+/* ============================= HEAD ============================= */
+.head{
+  position:absolute;
+  top:0;
+  left:40px;
+  width:300px;
+  height:284px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 36% 26%, var(--blue-light) 0%, var(--blue) 46%, var(--blue-dark) 100%);
+  border:4px solid var(--ink);
+  z-index:7;
+  box-shadow:inset -14px -18px 26px rgba(0,60,90,.30),
+             inset 10px 10px 20px rgba(255,255,255,.25);
+}
+
+/* white face */
+.face{
+  position:absolute;
+  top:44px;
+  left:50%;
+  transform:translateX(-50%);
+  width:256px;
+  height:230px;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 42%, #ffffff 60%, #f0f4f5 100%);
+  box-shadow:inset 0 -10px 18px rgba(0,60,90,.10);
+}
+
+/* ---------- eyes ---------- */
+.eyes{
+  position:absolute;
+  top:34px;
+  left:50%;
+  transform:translateX(-50%);
+  width:124px;
+  height:80px;
+  z-index:3;
+}
+.eye{
+  position:absolute;
+  top:0;
+  width:63px;
+  height:80px;
+  background:#fff;
+  border:3.5px solid var(--ink);
+  border-radius:50%;
+}
+.eye-left { left:0;  }
+.eye-right{ right:0; }
+
+.pupil{
+  position:absolute;
+  bottom:14px;
+  width:17px;
+  height:24px;
+  background:var(--ink);
+  border-radius:50%;
+}
+.eye-left  .pupil{ right:8px; }   /* looking inward */
+.eye-right .pupil{ left:8px;  }
+
+.pupil::after{               /* eye shine */
+  content:"";
+  position:absolute;
+  top:3px; right:3px;
+  width:6px; height:6px;
+  background:#fff;
+  border-radius:50%;
+}
+
+/* ---------- nose ---------- */
+.nose{
+  position:absolute;
+  top:98px;
+  left:50%;
+  transform:translateX(-50%);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 30%, #ff8a7a 0%, var(--red) 55%, var(--red-dark) 100%);
+  border:3px solid var(--ink);
+  z-index:4;
+}
+.nose::after{                /* nose shine */
+  content:"";
+  position:absolute;
+  top:5px; left:6px;
+  width:8px; height:8px;
+  background:rgba(255,255,255,.9);
+  border-radius:50%;
+}
+
+/* vertical line from nose down to mouth */
+.nose-line{
+  position:absolute;
+  top:130px;
+  left:50%;
+  transform:translateX(-50%);
+  width:3px;
+  height:34px;
+  background:var(--ink);
+  border-radius:2px;
+  z-index:3;
+}
+
+/* ---------- mouth (wide gentle smile) ---------- */
+.mouth{
+  position:absolute;
+  top:120px;
+  left:50%;
+  transform:translateX(-50%);
+  width:186px;
+  height:96px;
+  border:5px solid transparent;
+  border-bottom-color:var(--ink);
+  border-radius:50%;
+  z-index:2;
+}
+
+/* ---------- whiskers (long, sweeping, fanned) ---------- */
+.whisker{
+  position:absolute;
+  width:116px;
+  height:3px;
+  background:var(--ink);
+  border-radius:3px;
+  z-index:3;
+}
+/* left set — inner (right) end tucks beside the nose (x~138), sweeps out left */
+.w-l1{ left:22px; top:150px; transform-origin:right center; transform:rotate(14deg);  }
+.w-l2{ left:22px; top:165px; transform-origin:right center; transform:rotate(2deg);   }
+.w-l3{ left:22px; top:179px; transform-origin:right center; transform:rotate(-11deg); }
+/* right set — inner (left) end tucks beside the nose (x~162), sweeps out right */
+.w-r1{ left:162px; top:150px; transform-origin:left center; transform:rotate(-14deg); }
+.w-r2{ left:162px; top:165px; transform-origin:left center; transform:rotate(-2deg);  }
+.w-r3{ left:162px; top:179px; transform-origin:left center; transform:rotate(11deg);  }
+
+/* ============================= BODY ============================= */
+.body{
+  position:absolute;
+  top:206px;
+  left:50%;
+  transform:translateX(-50%);
+  width:212px;
+  height:196px;
+  border-radius:96px 96px 92px 92px;
+  background:
+    radial-gradient(circle at 38% 26%, var(--blue-light) 0%, var(--blue) 48%, var(--blue-dark) 100%);
+  border:4px solid var(--ink);
+  z-index:3;
+  box-shadow:inset -12px -14px 24px rgba(0,60,90,.28),
+             inset 8px 8px 16px rgba(255,255,255,.18);
+}
+
+/* white tummy */
+.belly{
+  position:absolute;
+  top:24px;
+  left:50%;
+  transform:translateX(-50%);
+  width:156px;
+  height:158px;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 40%, #ffffff 62%, #eef3f4 100%);
+  border:3px solid var(--ink);
+}
+
+/* 4-D pocket (flat-topped half circle) */
+.pocket{
+  position:absolute;
+  top:112px;
+  left:50%;
+  transform:translateX(-50%);
+  width:96px;
+  height:50px;
+  background:#fff;
+  border:3px solid var(--ink);
+  border-top-width:3px;
+  border-radius:0 0 60px 60px;
+  z-index:2;
+}
+
+/* ---------- arms (with hand attached at the far end) ---------- */
+.arm{
+  position:absolute;
+  top:267px;
+  width:50px;
+  height:70px;
+  background:
+    radial-gradient(circle at 40% 30%, var(--blue-light), var(--blue) 55%, var(--blue-dark));
+  border:4px solid var(--ink);
+  border-radius:26px;
+  z-index:1;
+}
+.arm-left { left:95px;  transform:rotate(60deg);  transform-origin:top center; }
+.arm-right{ right:95px; transform:rotate(-60deg); transform-origin:top center; }
+
+/* round white ball hand sits on the outer end of the arm */
+.hand{
+  position:absolute;
+  bottom:-38px;
+  left:50%;
+  transform:translateX(-50%);
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 32%, #ffffff 62%, #e9eef0 100%);
+  border:4px solid var(--ink);
+  z-index:2;
+}
+
+/* ---------- feet ---------- */
+.foot{
+  position:absolute;
+  top:328px;
+  width:122px;
+  height:94px;
+  background:radial-gradient(circle at 42% 34%, #ffffff 62%, #e9eef0 100%);
+  border:4px solid var(--ink);
+  border-radius:50%;
+  z-index:4;
+}
+.foot-left { left:18px;  }
+.foot-right{ right:18px; }
+
+/* ============================= COLLAR + BELL ============================= */
+.collar{
+  position:absolute;
+  top:250px;
+  left:50%;
+  transform:translateX(-50%);
+  width:220px;
+  height:26px;
+  background:linear-gradient(#f0463b, var(--red) 55%, var(--red-dark));
+  border:3px solid var(--ink);
+  border-radius:16px;
+  z-index:8;
+}
+
+.bell{
+  position:absolute;
+  top:262px;
+  left:50%;
+  transform:translateX(-50%);
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:radial-gradient(circle at 36% 30%, #fff2a8 0%, var(--gold) 48%, var(--gold-dark) 100%);
+  border:3px solid var(--ink);
+  z-index:9;
+}
+.bell::before{               /* top nub connecting to collar */
+  content:"";
+  position:absolute;
+  top:-7px; left:50%;
+  transform:translateX(-50%);
+  width:12px; height:9px;
+  background:var(--gold-dark);
+  border:3px solid var(--ink);
+  border-radius:3px 3px 0 0;
+  z-index:-1;
+}
+.bell-line{                  /* horizontal line across bell */
+  position:absolute;
+  top:15px; left:-1px;
+  width:44px; height:3px;
+  background:var(--ink);
+}
+.bell-hole{                  /* little dark hole */
+  position:absolute;
+  top:26px; left:50%;
+  transform:translateX(-50%);
+  width:8px; height:8px;
+  background:var(--ink);
+  border-radius:50%;
+}
+.bell-slot{                  /* vertical slot below hole */
+  position:absolute;
+  top:33px; left:50%;
+  transform:translateX(-50%);
+  width:3px; height:9px;
+  background:var(--ink);
+  border-radius:2px;
+}
+
+/* ============================= caption ============================= */
+.caption{
+  font-size:14px;
+  letter-spacing:.3px;
+  color:#2a6a86;
+  opacity:.85;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:440px){
+  .stage{ transform:scale(.82); }
+  .caption{ padding:0 16px; text-align:center; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; transition:none !important; }
+}
